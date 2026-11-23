@@ -1,5 +1,29 @@
 # Changelog
 
+## [4.0.0]
+
+Doctrine is the site's choice: the forge requires no Doctrine package and runs on omnibridge/eloquent as on
+omnibridge/doctrine (omnisense/omnibase 7.2, omnibridge/symfony 3.2).
+
+### Changed
+
+- `doctrine/orm`, `doctrine/doctrine-bundle` and `symfony/doctrine-bridge` leave `require` (they stay in
+  `require-dev`). A site on Doctrine requires them itself, with `omnibridge/doctrine`; one on Eloquent requires
+  `omnibridge/eloquent`. `doctrine/collections` is required; `omnisense/omnibase` `^7.2`, `omnibridge/symfony`
+  `^3.2`; omnipack/marketplace `^4.0` in `require-dev` and `suggest`.
+- `HourInvoiceCancelListener` and `TimeEntryLedgerSubscriber` are neutral lifecycle listeners (`OnFlush`, the
+  flush's `Schedule`, `UnitOfWork::changes()`/`recompute()`, the repositories) in place of Doctrine `onFlush`
+  listeners: an invoice credited releases its hours, a time entry debits the hours ledger, on either persistence.
+  (On Eloquent this needs omnibridge/eloquent 2.2.1, whose unit of work declares `Schedule`.)
+- The entities of the features that are off are left out by `base.entity_folders`' `exclude`, prepended by
+  `ForgeExtension` from `forge.features`; `DependencyInjection\FeatureMappingPass`, which edited Doctrine's drivers, is
+  gone.
+- `LicenseSeat`'s uniqueness is omnibase's `UniqueEntity` (`Base\Validator\Constraints`) in place of
+  symfony/doctrine-bridge's.
+- Tested without Doctrine: `tests/WithoutDoctrineTest` (CoreKernelTest's twin on `Base\Testing\PackageKernel`, and
+  the hours ledger with omnipack/marketplace, on omnibridge/eloquent). twig/extra-bundle and twig/intl-extra join
+  `require-dev`: the core kernel's pages format dates.
+
 ## [3.0.0]
 
 omnipack/forge 3.0.0: a generic forge - software, its versions, their builds per platform, downloads and each

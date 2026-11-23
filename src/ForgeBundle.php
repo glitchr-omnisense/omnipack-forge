@@ -3,7 +3,6 @@
 namespace Base\Forge;
 
 use Base\Bundle\AbstractBaseBundle;
-use Base\Forge\DependencyInjection\FeatureMappingPass;
 use Base\Traits\SingletonTrait;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
@@ -30,7 +29,7 @@ class ForgeBundle extends AbstractBaseBundle
     /**
      * Modern bundle layout: the class lives in src/, the bundle root is the
      * package root - so TwigBundle picks up ./templates as @Forge and
-     * Doctrine's auto_mapping ./src/Entity.
+     * omnibase's discovery ./src/Entity.
      */
     public function getPath(): string
     {
@@ -49,9 +48,6 @@ class ForgeBundle extends AbstractBaseBundle
         // Only the classes of the features whose package is installed: the others may not load.
         $this->mapInstalled('Entity', 'App\Entity\Forge');
         $this->mapInstalled('Repository', 'App\Repository\Forge');
-
-        // The entities of a feature that is off stay out of Doctrine's mapping.
-        $container->addCompilerPass(new FeatureMappingPass($this->getPath().'/src'));
     }
 
     /** setMapping() over src/<folder>, less the files of the features whose package is missing. */

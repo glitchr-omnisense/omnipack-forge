@@ -11,11 +11,11 @@ The core - software, versions and their builds per platform, downloads, each ver
 documentation, the publish API and `forge:artifact:attach`, a WebGL build played in its page -
 needs:
 
-- PHP 8.4 (omnisense/omnibase 7.0 asks it), `ext-zip`;
-- omnisense/omnibase 7.0 or later, omnibridge/symfony 3.0 or later, omnipack/admin 2;
-- doctrine/doctrine-bundle and doctrine/orm (2.15 or 3);
-- Symfony 6, 7 or 8 (config, dependency-injection, doctrine-bridge, form, http-kernel, lock,
-  security-bundle).
+- PHP 8.4 (omnisense/omnibase 7.2 asks it), `ext-zip`;
+- omnisense/omnibase 7.2 or later, omnibridge/symfony 3.2 or later, omnipack/admin 2, doctrine/collections;
+- a persistence bridge, the site's choice: omnibridge/doctrine (the site then requires doctrine/orm and
+  doctrine/doctrine-bundle itself) or omnibridge/eloquent - since 4.0 no Doctrine package is required;
+- Symfony 6, 7 or 8 (config, dependency-injection, form, http-kernel, lock, security-bundle).
 
 It presumes no provider: no payment, no repository, no registry. The rest switches on when its
 package is installed (`Base\Forge\Feature`), each in `suggest`:
@@ -82,10 +82,19 @@ The core's addresses:
 
 The core's tables are `forge_release`, `forge_artifact`, `forge_download`, the licences' (`forge_license`,
 `forge_license_seat`, `forge_license_activation`, which a download refers to) and the software's (a thread of
-omnibase). The features add theirs. Generate the migration from the mapping:
+omnibase). The features add theirs; the entities of a feature that is off are left out (`base.entity_folders`).
+With Doctrine, generate the migration from the mapping:
 
 ```bash
 bin/console doctrine:migrations:diff
+```
+
+With omnibridge/eloquent, the tables are made from the entities' description on an empty database, then brought to
+it after an upgrade:
+
+```bash
+bin/console omnibridge:schema:create
+bin/console omnibridge:schema:update --force
 ```
 
 ## The configuration

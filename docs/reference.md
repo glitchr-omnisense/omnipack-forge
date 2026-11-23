@@ -74,7 +74,7 @@ order: 45
 | Listener | On |
 |---|---|
 | `OrderPaidSubscriber` | omnipack/marketplace's `OrderPaidEvent`: delivers hour packs, licences, quotes ([Installation](installation.md#how-a-purchase-is-delivered)) |
-| `TimeEntryLedgerSubscriber` | Doctrine's `onFlush`: logged time debits the hours ledger |
+| `TimeEntryLedgerSubscriber` | the neutral `OnFlush` (either persistence): logged time debits the hours ledger |
 | `LicenseSeatListener` | a seat saved from the back office: its holder is told once, as from the owner's account |
 | `LicenseApiErrorSubscriber` | the licence API's errors answered in JSON with their own status (422 for a request it cannot read), never the site's HTML error page |
 

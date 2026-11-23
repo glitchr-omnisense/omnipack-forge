@@ -28,12 +28,14 @@ A software forge for [omnisense/omnibase](https://github.com/glitchr-omnisense/o
 
 ## Requirements
 
-- PHP 8.4 (`omnisense/omnibase` 7.0 asks it), `ext-zip`
-- `omnisense/omnibase` 7.0, `omnibridge/symfony` 3.0, `omnipack/admin` 2.x, Doctrine, Symfony 6, 7 or 8
+- PHP 8.4 (`omnisense/omnibase` 7.2 asks it), `ext-zip`
+- `omnisense/omnibase` 7.2, `omnibridge/symfony` 3.2, `omnipack/admin` 2.x, Symfony 6, 7 or 8
+- a persistence bridge, the site's choice: `omnibridge/doctrine` (with `doctrine/orm` and `doctrine/doctrine-bundle`,
+  which the site requires) or `omnibridge/eloquent`
 
 Suggested, each switching its part on when installed (`Base\Forge\Feature`):
 
-- `omnipack/marketplace` 2.x: licences sold, paid downloads, support hours, quotes, invoices, client projects - without it every software is free and no checkout route exists; with `omnisense/omnitrade` and a provider, one-click purchases
+- `omnipack/marketplace` 4.x: licences sold, paid downloads, support hours, quotes, invoices, client projects - without it every software is free and no checkout route exists; with `omnisense/omnitrade` and a provider, one-click purchases
 - `git/git-bundle` 1.0, with the **php-git2** extension ([RogerGee/php-git2](https://github.com/RogerGee/php-git2)): releases from git tags, the Composer repository, the repositories' docs and history
 - `omnisense/omnihub` 1.x (with git/git-bundle): the Unity registry and the hub
 - `omnisense/omnistate` with `omnistate/annuaire-entreprises`: they turn on omnipack/marketplace's company register, which checks the SIRETs typed in quote requests against the State's free register
