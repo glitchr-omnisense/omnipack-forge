@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.0.1] - 2026-11-30
+
+### Fixed
+- `twig/intl-extra` suggested: the download pages use `format_date` (and in require-dev for the suite).
+
 ## [3.0.0]
 
 omnipack/forge 3.0.0: a generic forge - software, its versions, their builds per platform, downloads and each
