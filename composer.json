@@ -36,7 +36,7 @@
         "ext-zip": "*",
         "doctrine/collections": "^3.1",
         "omnibridge/symfony": "^3.2",
-        "omnipack/admin": "^2.0",
+        "omnipack/admin": "^2.2",
         "omnisense/omnibase": "^7.2",
         "symfony/config": "^6.0|^7.0|^8.0",
         "symfony/dependency-injection": "^6.0|^7.0|^8.0",

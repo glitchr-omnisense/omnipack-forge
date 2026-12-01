@@ -7,6 +7,10 @@ omnibridge/doctrine (omnisense/omnibase 7.2, omnibridge/symfony 3.2).
 
 ### Changed
 
+- The hours invoices' actions are pages of their own (omnipack/admin 2.2's `#[CrudAction]`, required):
+  `Controller\Admin\HourInvoice\Issue`, `Send`, `MarkPaid`, `Credit` (their `attempt()` in
+  `AbstractHourInvoiceAction`; off with the marketplace feature, as their screen). Routes, addresses, tokens and
+  permissions unchanged.
 - `doctrine/orm`, `doctrine/doctrine-bundle` and `symfony/doctrine-bridge` leave `require` (they stay in
   `require-dev`). A site on Doctrine requires them itself, with `omnibridge/doctrine`; one on Eloquent requires
   `omnibridge/eloquent`. `doctrine/collections` is required; `omnisense/omnibase` `^7.2`, `omnibridge/symfony`

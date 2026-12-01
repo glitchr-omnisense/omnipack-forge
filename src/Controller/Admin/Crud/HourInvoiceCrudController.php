@@ -2,7 +2,6 @@
 
 namespace Base\Forge\Controller\Admin\Crud;
 
-use Base\Admin\Attribute\AdminAction;
 use Base\Admin\Config\Action;
 use Base\Admin\Config\Actions;
 use Base\Admin\Config\Crud;
@@ -169,53 +168,6 @@ class HourInvoiceCrudController extends AbstractCrudController
         return parent::edit($request, $entityId);
     }
 
-    #[AdminAction('/{entityId}/issue')]
-    public function issue(string $entityId): Response
-    {
-        /** @var HourInvoice $hours */
-        $hours = $this->findEntity($entityId);
-
-        return $this->attempt(fn () => $this->translator->trans('@forge.invoice.admin.issued', ['{number}' => $this->hourInvoices->issue($hours)->getNumber()]));
-    }
-
-    #[AdminAction('/{entityId}/send')]
-    public function send(string $entityId): Response
-    {
-        /** @var HourInvoice $hours */
-        $hours = $this->findEntity($entityId);
-
-        return $this->attempt(function () use ($hours) {
-            $this->hourInvoices->send($hours);
-
-            return $this->translator->trans('@forge.invoice.admin.sent', ['{number}' => $hours->getInvoice()?->getNumber(), '{email}' => $hours->getInvoice()?->getBuyer()['email'] ?? '']);
-        });
-    }
-
-    #[AdminAction('/{entityId}/paid')]
-    public function markPaid(string $entityId): Response
-    {
-        /** @var HourInvoice $hours */
-        $hours = $this->findEntity($entityId);
-
-        return $this->attempt(function () use ($hours) {
-            $this->hourInvoices->markPaid($hours);
-
-            return $this->translator->trans('@forge.invoice.admin.marked_paid', ['{number}' => $hours->getInvoice()?->getNumber()]);
-        });
-    }
-
-    #[AdminAction('/{entityId}/credit')]
-    public function credit(string $entityId): Response
-    {
-        /** @var HourInvoice $hours */
-        $hours = $this->findEntity($entityId);
-
-        return $this->attempt(fn () => $this->translator->trans('@forge.invoice.admin.credited', [
-            '{number}' => $this->hourInvoices->credit($hours)->getNumber(),
-            '{invoice}' => $hours->getInvoice()?->getNumber(),
-        ]));
-    }
-
     /**
      * @return array{issued: bool, lines: list<array<string, mixed>>, totals: array<string, mixed>, mentions: list<string>, entries: array<string, list<TimeEntry>>}
      */
@@ -243,17 +195,5 @@ class HourInvoiceCrudController extends AbstractCrudController
     private static function money(int $cents): string
     {
         return number_format($cents / 100, 2, ',', ' ').' €';
-    }
-
-    /** @param callable(): string $do the action, answering what to tell */
-    private function attempt(callable $do): Response
-    {
-        try {
-            $this->addFlash('success', $do());
-        } catch (\LogicException $e) {
-            $this->addFlash('danger', $this->translator->trans('@forge.invoice.admin.refused', ['{message}' => $e->getMessage()]));
-        }
-
-        return $this->redirectToIndex();
     }
 }

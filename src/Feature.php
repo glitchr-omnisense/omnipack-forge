@@ -51,6 +51,7 @@ enum Feature: string
         'Controller/Admin/Crud/ProjectReviewCrudController.php' => [self::MARKETPLACE],
         'Controller/Admin/Crud/QuoteCrudController.php' => [self::MARKETPLACE],
         'Controller/Admin/Crud/TimeEntryCrudController.php' => [self::MARKETPLACE],
+        'Controller/Admin/HourInvoice/' => [self::MARKETPLACE],
 
         'Controller/Client/AccountController.php' => [self::MARKETPLACE],
         'Controller/Client/BoardController.php' => [self::MARKETPLACE],
