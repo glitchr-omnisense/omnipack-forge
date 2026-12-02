@@ -50,7 +50,7 @@
         "doctrine/orm": "^2.15|^3.0",
         "git/git-bundle": "^1.0",
         "omnibridge/doctrine": "^3.0|^4.0",
-        "omnibridge/eloquent": "^2.2",
+        "omnibridge/eloquent": "^2.2.2",
         "omnipack/marketplace": "^4.0",
         "omnisense/omnihub": "^1.0",
         "omnisense/omnistate": "^1.0",

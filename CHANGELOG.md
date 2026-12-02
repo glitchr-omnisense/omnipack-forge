@@ -1,5 +1,10 @@
 # Changelog
 
+## [4.0.1]
+
+- The release of 4.0.0: omnibridge/eloquent ^2.2.2 in require-dev, whose unit of work declares the schedule the hours
+  ledger reads (with 2.2.0 the time entries debited nothing on Eloquent).
+
 ## [4.0.0]
 
 Doctrine is the site's choice: the forge requires no Doctrine package and runs on omnibridge/eloquent as on
