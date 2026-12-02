@@ -63,6 +63,11 @@ final class ForgeRouteLoader extends Loader
                 continue;
             }
             $class = 'Base\\Forge\\'.str_replace('/', '\\', substr($path, 0, -4));
+            // What routes nothing: a trait, an interface, an abstract base (Admin\HourInvoice\AbstractHourInvoiceAction),
+            // whose attributes the attribute loader refuses to read.
+            if (!class_exists($class) || (new \ReflectionClass($class))->isAbstract()) {
+                continue;
+            }
             $routes->addCollection($this->import($class, 'attribute'));
             $routes->addResource(new \Symfony\Component\Config\Resource\FileResource($src.'/'.$path));
         }

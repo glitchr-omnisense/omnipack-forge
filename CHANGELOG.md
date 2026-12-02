@@ -1,5 +1,10 @@
 # Changelog
 
+## [4.0.2]
+
+- The forge route loader (`type: forge`) leaves out what routes nothing - traits, interfaces, abstract classes: the
+  invoices' `Admin\HourInvoice\AbstractHourInvoiceAction` stopped `cache:clear` ("cannot be read as it is abstract").
+
 ## [4.0.1]
 
 - The release of 4.0.0: omnibridge/eloquent ^2.2.2 in require-dev, whose unit of work declares the schedule the hours
