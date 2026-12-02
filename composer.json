@@ -84,6 +84,7 @@
         "omnidocs/markdown": "^1.0: each version's documentation read with omnidocs (callouts, code frames, headings); league/commonmark alone renders it plainly, and without either it shows as Markdown",
         "league/commonmark": "^2.6: each version's documentation rendered as HTML when omnidocs/markdown is not installed",
         "symfony/http-client": "Reads the pipelines' runs from GitHub Actions (Pipeline\\GithubActionsSource)",
+        "twig/intl-extra": "^3.0: format_date, which the download pages use",
         "symfony/yaml": "The stages of a GitHub Actions run, from its workflow file's needs"
     },
     "extra": {
